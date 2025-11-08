@@ -1,0 +1,426 @@
+:root {
+  font-size: 16px; /* Base para rem */
+  --color-primario: #8B0000;
+  --color-secundario: #F5F5DC;
+  --color-hero: #FFF8E1;
+  --color-btn: #A0522D;
+  --color-acento: #D4AF37;
+  --color-texto: #5D4037;
+}
+
+/* Reset responsivo */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  margin: 0;
+  line-height: 1.6;
+  background-color: var(--color-secundario);
+  color: var(--color-texto);
+  overflow-x: hidden;
+}
+
+/* Contenedor principal fluido */
+.container {
+  width: 90%;
+  max-width: 120rem; /* 1200px */
+  margin: 0 auto;
+}
+
+/* Navbar responsivo */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1em 5%; /* em para padding relativo al font-size del elemento */
+  background-color: var(--color-primario);
+  color: white;
+  box-shadow: 0 0.125rem 0.3125rem rgba(0,0,0,0.1); /* 2px 5px en rem */
+}
+
+.logo {
+  font-size: clamp(1.2rem, 4vw, 1.8rem); /* Escala entre 1.2rem y 1.8rem según viewport */
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: clamp(1em, 3vw, 2em); /* Gap responsivo */
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 1rem; /* 16px base */
+  transition: color 0.3s ease;
+  padding: 0.5em 0.8em; /* em para padding proporcional al texto */
+}
+
+.nav-links a:hover {
+  color: var(--color-acento);
+}
+
+/* Hero section con unidades viewport */
+.hero {
+  background: linear-gradient(rgba(139, 0, 0, 0.7), rgba(139, 0, 0, 0.5));
+  color: white;
+  text-align: center;
+  padding: clamp(5vh, 8vh, 12vh) 5%; /* Padding vertical responsivo */
+  min-height: 60vh; /* Altura mínima en vh */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-title {
+  font-size: clamp(1.8rem, 5vw, 3rem); /* Escala con viewport width */
+  margin-bottom: 0.8em; /* em relativo al font-size del título */
+  text-shadow: 0.0625rem 0.0625rem 0.1875rem rgba(0,0,0,0.5); /* 1px 1px 3px en rem */
+  max-width: 90%;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  margin-bottom: 2em;
+  max-width: 90%;
+  line-height: 1.5;
+}
+
+/* Botones responsivos */
+.btn {
+  background-color: var(--color-acento);
+  color: var(--color-texto);
+  padding: 0.8em 1.8em; /* em para padding proporcional */
+  font-size: 1rem;
+  border: none;
+  border-radius: 0.3em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  font-weight: bold;
+  min-width: 10rem; /* Ancho mínimo en rem */
+}
+
+.btn:hover {
+  background-color: #B8860B;
+  transform: translateY(-0.125rem); /* 2px en rem */
+  box-shadow: 0 0.25rem 0.5rem rgba(0,0,0,0.2); /* 4px 8px en rem */
+}
+
+/* Sección menú con layout fluido */
+.menu-destacado {
+  padding: clamp(3rem, 6vh, 5rem) 5%; /* Padding vertical escalable */
+  text-align: center;
+  background-color: white;
+}
+
+.menu-destacado h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1.5em;
+}
+
+.tarjetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2em;
+  justify-content: center;
+  margin-top: 2em;
+}
+
+.tarjeta {
+  background-color: var(--color-secundario);
+  padding: 1.5em;
+  border-radius: 0.5em;
+  width: calc(25% - 2em); /* 4 tarjetas por fila con gap */
+  min-width: min(100%, 18rem); /* Mínimo el 100% del contenedor o 288px */
+  box-shadow: 0 0.25rem 0.375rem rgba(0,0,0,0.1); /* 4px 6px en rem */
+  transition: transform 0.3s ease;
+  border-top: 0.25rem solid var(--color-acento); /* 4px en rem */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tarjeta:hover {
+  transform: translateY(-0.3125rem); /* 5px en rem */
+}
+
+.tarjeta h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5em;
+}
+
+.tarjeta p {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 1em;
+}
+
+/* Imágenes responsivas */
+img {
+  width: 100%;
+  max-width: 15rem; /* Máximo 240px */
+  height: auto;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 0.3125rem; /* 5px en rem */
+}
+
+/* Callout section */
+.callout {
+  background-color: var(--color-acento);
+  color: var(--color-texto);
+  text-align: center;
+  padding: 2.5em 5%;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  font-weight: bold;
+}
+
+/* Promociones con grid fluido */
+.promociones {
+  padding: clamp(3rem, 6vh, 5rem) 5%;
+  background-color: var(--color-secundario);
+}
+
+.promociones h2 {
+  font-size: 2.2rem;
+  text-align: center;
+  margin-bottom: 1em;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); /* Grid fluido */
+  gap: 1.5em;
+  margin-top: 2em;
+}
+
+.promo {
+  background-color: white;
+  padding: 2em;
+  border-radius: 0.5em;
+  text-align: center;
+  box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.1); /* 2px 4px en rem */
+  border-left: 0.25rem solid var(--color-primario); /* 4px en rem */
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 8rem; /* Altura mínima en rem */
+}
+
+/* Contacto section */
+.contacto {
+  padding: clamp(3rem, 6vh, 5rem) 5%;
+  text-align: center;
+  background-color: white;
+}
+
+.contacto h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1em;
+}
+
+.contacto p {
+  font-size: 1.2rem;
+  margin-bottom: 1.5em;
+  max-width: 40rem; /* Máximo 640px */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-llamada {
+  margin-top: 1em;
+  background-color: var(--color-primario);
+  color: white;
+  padding: 0.8em 2em;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 0.3em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 12rem;
+}
+
+.btn-llamada:hover {
+  background-color: #600000;
+  transform: scale(1.05);
+}
+
+/* Footer responsivo */
+footer {
+  background-color: var(--color-primario);
+  color: white;
+  text-align: center;
+  padding: clamp(1.5rem, 3vh, 2.5rem) 5%;
+  min-height: 10vh;
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ========== MEDIA QUERIES RESPONSIVAS ========== */
+
+/* Tablets (768px - 1024px) */
+@media (max-width: 64rem) { /* 1024px */
+  .tarjeta {
+    width: calc(50% - 2em); /* 2 tarjetas por fila */
+  }
+  
+  .hero-title {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+  }
+  
+  .nav-links {
+    gap: 1.2em;
+  }
+}
+
+/* Tablets pequeñas (600px - 768px) */
+@media (max-width: 48rem) { /* 768px */
+  :root {
+    font-size: 15px; /* Reducir base para tablets */
+  }
+  
+  .navbar {
+    flex-wrap: wrap;
+    padding: 0.8em 5%;
+  }
+  
+  .logo {
+    margin-bottom: 0.5em;
+  }
+  
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    gap: 1em;
+  }
+  
+  .tarjeta {
+    width: calc(50% - 1em);
+    padding: 1.2em;
+  }
+  
+  .hero {
+    min-height: 50vh;
+    padding: 4vh 5%;
+  }
+}
+
+/* Móviles (480px - 600px) */
+@media (max-width: 37.5rem) { /* 600px */
+  :root {
+    font-size: 14px; /* Base más pequeña para móviles */
+  }
+  
+  .navbar {
+    flex-direction: column;
+    padding: 1em 5%;
+  }
+  
+  .logo {
+    margin-bottom: 0.8em;
+    text-align: center;
+  }
+  
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8em;
+  }
+  
+  .nav-links a {
+    font-size: 0.95rem;
+    padding: 0.4em 0.6em;
+  }
+  
+  .tarjeta {
+    width: 100%; /* 1 tarjeta por fila */
+    max-width: 22rem;
+    margin: 0 auto;
+  }
+  
+  .hero-title {
+    font-size: 1.5rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+  
+  .btn, .btn-llamada {
+    min-width: 9rem;
+    padding: 0.7em 1.5em;
+  }
+}
+
+/* Móviles pequeños (hasta 480px) */
+@media (max-width: 30rem) { /* 480px */
+  :root {
+    font-size: 13px;
+  }
+  
+  .container {
+    width: 95%;
+  }
+  
+  .hero {
+    min-height: 40vh;
+    padding: 3vh 5%;
+  }
+  
+  .menu-destacado,
+  .promociones,
+  .contacto {
+    padding: 2rem 5%;
+  }
+  
+  .tarjeta {
+    padding: 1em;
+  }
+  
+  .promo {
+    padding: 1.5em;
+    min-height: 6rem;
+    font-size: 1rem;
+  }
+  
+  footer {
+    min-height: 8vh;
+    padding: 1.2rem 5%;
+  }
+}
+
+/* Pantallas muy grandes (más de 1200px) */
+@media (min-width: 75rem) { /* 1200px */
+  .container {
+    width: 85%;
+    max-width: 90rem; /* 1440px */
+  }
+  
+  .hero-title {
+    font-size: 3.2rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.5rem;
+    max-width: 50rem;
+  }
+}
+
+/* Ajustes para alturas específicas */
+@media (max-height: 40rem) { /* 640px de altura */
+  .hero {
+    min-height: 70vh;
+    padding: 2vh 5%;
+  }
+}

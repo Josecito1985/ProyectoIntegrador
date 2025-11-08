@@ -1,0 +1,346 @@
+/* ===== RESET Y CONFIGURACIÓN BASE ===== */
+/* Elimina márgenes y rellenos por defecto, establece box-sizing para facilitar el diseño */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== ESTILOS GENERALES DEL CUERPO ===== */
+/* Fondo con gradiente suave y tipografía moderna */
+body {
+    font-family: "Poppins", "Segoe UI", sans-serif;
+    background: linear-gradient(140deg, #c8d2ff, #ffe9f3, #e0e7ff);
+    background-attachment: fixed;
+    color: #333;
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+/* ===== ENCABEZADO ===== */
+/* Header con efecto glassmorphism para modernidad */
+header {
+    background: rgba(255, 255, 255, 0.90);
+    padding: 25px 0 15px;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid rgba(255,255,255,.5);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,.1);
+}
+
+/* Título principal */
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #4053f5;
+    text-shadow: 0 3px 6px rgba(0,0,0,.2);
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+/* ===== MENÚ DE NAVEGACIÓN ===== */
+/* Contenedor de la lista de navegación */
+nav ul {
+    list-style: none;
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+/* Estilos de los enlaces de navegación */
+nav a {
+    padding: 12px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    color: #4053f5;
+    font-weight: 600;
+    background: rgba(255,255,255,0.8);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 2px solid transparent;
+    font-size: 0.95rem;
+}
+
+/* Efectos hover para enlaces */
+nav a:hover {
+    background: #4053f5;
+    color: #fff;
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(64,83,245,.4);
+}
+
+/* Enlace activo actual */
+.active {
+    background: #4053f5;
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(64,83,245,.5);
+    border-color: rgba(255,255,255,.3);
+}
+
+/* ===== SECCIONES Y CONTENEDORES ===== */
+/* Contenedores principales con efecto glassmorphism */
+section, .container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 35px;
+    background: rgba(255,255,255,.92);
+    border-radius: 24px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0,0,0,.15);
+    border: 1px solid rgba(255,255,255,.3);
+}
+
+/* Títulos de sección */
+section h2 {
+    color: #4053f5;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 700;
+}
+
+section h3 {
+    color: #666;
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* ===== ESTILOS DE IMÁGENES ===== */
+/* Imágenes principales con bordes redondeados y sombras */
+.image, .image2 {
+    width: 32%;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.2);
+    margin: 18px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 3px solid white;
+}
+
+/* Efectos hover para imágenes */
+.image:hover, .image2:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 30px rgba(0,0,0,.3);
+}
+
+/* ===== GALERÍA DE IMÁGENES ===== */
+/* Contenedor de galería con diseño flexible */
+.gallery {
+    width: 30%;
+    margin: 18px;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.25);
+    background: #fff;
+    transition: all 0.4s ease;
+    border: 3px solid white;
+}
+
+/* Efectos hover para elementos de galería */
+.gallery:hover {
+    transform: scale(1.08) rotate(1deg);
+    box-shadow: 0 12px 35px rgba(0,0,0,.35);
+}
+
+/* Imágenes dentro de la galería */
+.gallery img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.gallery:hover img {
+    transform: scale(1.1);
+}
+
+/* Descripción de imágenes en galería */
+.desc {
+    padding: 15px;
+    font-weight: bold;
+    color: #4053f5;
+    text-align: center;
+    background: rgba(64,83,245,.05);
+    font-size: 1.1rem;
+}
+
+/* ===== FORMULARIO DE CONTACTO ===== */
+/* Estilos para formularios con diseño moderno */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Etiquetas de formulario */
+label {
+    font-weight: 600;
+    color: #4053f5;
+    margin-bottom: -10px;
+}
+
+/* Campos de entrada de formulario */
+input, select, textarea {
+    border: 2px solid #dde2ff;
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.9);
+    font-size: 16px;
+    transition: all 0.3s ease;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Efectos focus para campos de formulario */
+input:focus, textarea:focus, select:focus {
+    border-color: #4053f5;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(64,83,245,.2);
+    transform: translateY(-2px);
+}
+
+/* Botón de envío del formulario */
+input[type="submit"] {
+    background: linear-gradient(135deg, #4053f5, #2833c9);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    font-weight: bold;
+    box-shadow: 0 6px 15px rgba(64,83,245,.4);
+    padding: 16px;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+/* Efectos hover para botón de envío */
+input[type="submit"]:hover {
+    background: linear-gradient(135deg, #2833c9, #1a2299);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(64,83,245,.6);
+}
+
+/* Estilos para radio buttons */
+input[type="radio"] {
+    margin-right: 8px;
+    transform: scale(1.2);
+}
+
+/* ===== TABLA DE PREFERENCIAS ===== */
+/* Estilos para tablas con diseño moderno */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.15);
+    margin: 20px 0;
+}
+
+/* Encabezados de tabla */
+th {
+    background: linear-gradient(135deg, #4053f5, #2833c9);
+    color: #fff;
+    padding: 18px;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Celdas de tabla */
+td {
+    background: rgba(255,255,255,0.95);
+    padding: 16px;
+    border-bottom: 1px solid #eaeaea;
+    transition: background-color 0.3s ease;
+}
+
+/* Efectos hover para filas de tabla */
+tr:hover td {
+    background: rgba(64,83,245,.05);
+}
+
+/* ===== ELEMENTOS MULTIMEDIA ===== */
+/* Estilos para video y audio */
+video, audio {
+    width: 100%;
+    max-width: 800px;
+    margin: 20px auto;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.25);
+    display: block;
+    border: 3px solid white;
+}
+
+/* ===== PIE DE PÁGINA ===== */
+/* Footer con diseño elegante */
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    background: linear-gradient(135deg, #121212, #000000);
+    color: #fff;
+    font-size: 15px;
+    border-top: 4px solid #4053f5;
+}
+
+/* ===== DISEÑO RESPONSIVE ===== */
+/* Adaptación para tablets y móviles */
+@media (max-width: 768px) {
+    /* Imágenes y galería a ancho completo */
+    .image, .image2, .gallery {
+        width: 100%;
+        margin: 12px 0;
+    }
+    
+    /* Navegación en columna */
+    nav ul {
+        flex-direction: column;
+        gap: 12px;
+        padding: 0 20px;
+    }
+    
+    /* Ajuste de padding en secciones */
+    section, .container {
+        padding: 25px 20px;
+        margin: 20px 15px;
+    }
+    
+    /* Títulos más pequeños en móviles */
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    section h2 {
+        font-size: 1.6rem;
+    }
+    
+    /* Tabla scroll horizontal en móviles */
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+/* Media query para pantallas muy pequeñas */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.7rem;
+    }
+    
+    nav a {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    
+    section, .container {
+        padding: 20px 15px;
+    }
+}
